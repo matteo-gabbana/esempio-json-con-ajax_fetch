@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenitore principale */
+#div-form {
+    width: 350px;
+    margin: 60px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+/* Titolo */
+#div-form h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Input */
+#div-form input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Slider */
+#div-form input[type="range"] {
+    width: 100%;
+}
+
+/* Bottone */
+#bottone {
+    width: 100%;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#bottone:hover {
+    background: #2980b9;
+}
+
+/* Risposta */
+#risposta {
+    width: 350px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+}

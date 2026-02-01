@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="style1.css">
+    </head>
+    <body>
+
+        <div id="div-form">
+
+            <h1>Benvenuto!</h1>
+
+            <p><i>Inserire i propri dati personali:</i></p>
+            <br>
+
+            <label for="nome">Nome:</label>
+            <input type="text" name="nome" placeholder="Mario" id="nome">
+            <br><br><br>
+
+            <label for="nome">Cognome:</label>
+            <input type="text" name="cognome" placeholder="Rossi" id="cognome">
+            <br><br><br>
+
+            <label for="eta">Età:</label>
+            <span id="valore">18</span>
+            <input type="range" name="eta" min="10" max="100" value="18" id="eta" oninput="valore.innerText = this.value">
+            <br><br><br>
+
+            <button id="bottone">Invia i dati</button>
+
+        </div>
+
+        <div id="risposta">
+
+        </div>
+
+        <script>
+
+            document.getElementById("bottone").addEventListener("click", () => {
+
+            const nome = document.getElementById("nome").value;
+            const cognome = document.getElementById("cognome").value;
+            const eta = document.getElementById("eta").value;
+
+            if (nome === "" || cognome === "") {
+                alert("Inserire nome e cognome!");
+                return;
+            }
+
+            const dati = {nome: nome, cognome: cognome, eta: eta};
+
+            fetch("handler.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dati)
+            })
+            .then(response => response.json())
+            .then(json => {
+
+                const div_risposta = document.getElementById("risposta");
+
+                div_risposta.innerHTML = "<p>Nome: " + json.nome + "</p>" +
+                                "<p>Cognome: " + json.cognome + "</p>" +
+                                "<p>Età: " + json.eta + "</p>" +
+                                "<p>Flag: " + json.flag + "</p>";
+
+                if (json.flag) {
+                    div_risposta.style.backgroundColor = "green";
+                } else {
+                    div_risposta.style.backgroundColor = "red";
+                }
+
+            })
+            .catch(err => {
+                console.error("Errore:", err);
+            });
+            });
+
+        </script>
+
+    </body>
+</html>
